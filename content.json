@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "name": "Salah Ebied",
+    "title": "Salah Ebied — AI/ML engineering and digital verification",
+    "description": "Salah Ebied builds retrieval and machine learning systems in Python and verifies hardware in SystemVerilog. Selected work: grounded drug-interaction retrieval, hand-gesture control, abstractive summarization and RTL verification.",
+    "url": "https://engsalah-dot.github.io/",
+    "email": "salahebied82@gmail.com",
+    "github": "https://github.com/engSalah-dot",
+    "linkedin": "https://www.linkedin.com/in/salah-ebied-3138241b1",
+    "location": "Cairo, Egypt"
+  },
+  "hero": {
+    "kicker": "Cairo, Egypt",
+    "name": "Salah Ebied",
+    "sentence": "I build retrieval and machine learning systems in Python, and I verify hardware in SystemVerilog.",
+    "availability": "Open to internships and graduate roles in machine learning, NLP and digital verification."
+  },
+  "work_intro": "Four systems, each with the thing that proves it works: a jury result, a measured score, a passing regression, or a working application.",
+  "cases": [
+    {
+      "id": "hakeem",
+      "title": "Hakeem AI — grounded drug–drug interaction assistant",
+      "stack": "Python · FastAPI · PostgreSQL · pgvector · RAG · Next.js",
+      "problem": "An assistant that answers drug-interaction questions from a language model alone will eventually invent an interaction. In a medication-safety tool, that is the failure that matters most.",
+      "approach": "Every query is screened by a safety gate before any retrieval runs, then checked against DDInter deterministically before semantic search. Two-drug questions are answered only from retrieved evidence that names both drugs, with a live openFDA fallback when local evidence is missing.",
+      "diagram": {
+        "steps": [
+          {
+            "t": "Question"
+          },
+          {
+            "t": "Safety gate",
+            "side": "urgent symptom → scripted safety answer"
+          },
+          {
+            "t": "DDInter exact pair lookup",
+            "side": "deterministic, before any embedding"
+          },
+          {
+            "t": "Hybrid retrieval: dense + lexical",
+            "side": "EDA CSV + formulary PDF chunks"
+          },
+          {
+            "t": "Reciprocal rank fusion → cross-encoder rerank"
+          },
+          {
+            "t": "Grounding gate: both drugs named in evidence?",
+            "side": "no → refuse"
+          },
+          {
+            "t": "Answer from evidence",
+            "side": "or openFDA label fallback"
+          }
+        ]
+      },
+      "decision": "Make grounding a hard gate rather than a prompt instruction: if no retrieved passage names both drugs together, the system refuses.",
+      "tradeoff": "It refuses more questions than a plain RAG pipeline would. In exchange, no answer is produced without evidence that names both drugs.",
+      "evaluation": "Judged at the Instant × Orange Digital Center hackathon.",
+      "result": "1st place, Instant × Orange Digital Center Hackathon.",
+      "role": "Team of five. My part was the retrieval design and the grounding gate.",
+      "links": [
+        {
+          "label": "Live demo",
+          "href": "https://hakeem-ai-sable.vercel.app"
+        },
+        {
+          "label": "Team repository",
+          "href": "https://github.com/AMRYB/Hakeem-Ai"
+        }
+      ]
+    },
+    {
+      "id": "gesture",
+      "title": "Gesture X — hand-gesture control of the mouse",
+      "stack": "React · TypeScript · Vite · FastAPI · OpenCV · MediaPipe",
+      "problem": "Gesture-control demos usually push camera frames to a cloud vision API. That adds latency and sends a live video stream off the machine.",
+      "approach": "A React and TypeScript front end owns the camera and streams bounded JPEG frames over a loopback WebSocket to a FastAPI backend. OpenCV decodes each frame, MediaPipe extracts 21 hand landmarks, one shared preprocessing path feeds a trained MLP, and temporal stabilisation decides when a gesture is real before any pointer action fires.",
+      "diagram": {
+        "steps": [
+          {
+            "t": "React + TypeScript front end",
+            "side": "camera, start / stop, theme"
+          },
+          {
+            "t": "Loopback WebSocket",
+            "side": "bounded JPEG frames, 127.0.0.1"
+          },
+          {
+            "t": "FastAPI + OpenCV decode",
+            "side": "no cloud call"
+          },
+          {
+            "t": "MediaPipe Hands → 21 landmarks"
+          },
+          {
+            "t": "Shared preprocessing → MLP classifier"
+          },
+          {
+            "t": "Temporal stabilisation",
+            "side": "rejects one-frame spikes"
+          },
+          {
+            "t": "Pointer / media action",
+            "side": "emergency stop releases any drag"
+          }
+        ]
+      },
+      "decision": "Keep the entire pipeline local: two processes on the machine, loopback only.",
+      "tradeoff": "It only works on the machine it runs on. Nothing is remote, and no camera frame leaves the device.",
+      "evaluation": "Run end to end in the browser on Windows: camera start and stop, first-frame readiness, prediction, pointer control, and the emergency stop.",
+      "result": "A working two-process application.",
+      "role": "Solo.",
+      "links": [
+        {
+          "label": "Repository",
+          "href": "https://github.com/engSalah-dot/Cat_Got_Your_Mouse"
+        }
+      ]
+    },
+    {
+      "id": "summarization",
+      "title": "Abstractive summarization of conversations",
+      "stack": "PyTorch · Hugging Face Transformers · Streamlit",
+      "problem": "Long conversations are slow to read, and a summarizer that runs past its input window starts copying the input instead of summarizing it.",
+      "approach": "A modular pipeline: ingestion, validation and transformation, fine-tuning on 16K+ SAMSum dialogues, ROUGE evaluation, then a Streamlit app that splits long text into chunks of about 350 words, summarizes each one and merges the results.",
+      "diagram": {
+        "steps": [
+          {
+            "t": "SAMSum dialogues",
+            "side": "16K+ conversations"
+          },
+          {
+            "t": "Ingest → validate → transform"
+          },
+          {
+            "t": "Fine-tune a 60M-parameter encoder–decoder",
+            "side": "task prefix kept at train and inference"
+          },
+          {
+            "t": "Evaluate: ROUGE on 819 test samples"
+          },
+          {
+            "t": "Streamlit: chunk ≈350 words → summarize → merge"
+          }
+        ]
+      },
+      "decision": "Fine-tune a 60M-parameter T5-small rather than a large backbone.",
+      "tradeoff": "It lands within about two ROUGE points of models several times its size, at a fraction of the training and serving cost.",
+      "evaluation": "ROUGE on the 819-sample SAMSum test set, with convergence checked every 500 steps.",
+      "result": "ROUGE-1 0.474, ROUGE-2 0.231, ROUGE-L 0.392.",
+      "role": "Solo.",
+      "links": [
+        {
+          "label": "Repository",
+          "href": "https://github.com/engSalah-dot/Text-Summarization"
+        }
+      ]
+    },
+    {
+      "id": "rtl",
+      "title": "RTL-Forge — 8-bit ALU and its verification environment",
+      "stack": "SystemVerilog · QuestaSim",
+      "problem": "An ALU is easy to write and easy to get wrong. The work is proving it against a specification, operation by operation.",
+      "approach": "A synthesizable 8-bit ALU in SystemVerilog, a directed testbench against the operation table, then a class-based, non-UVM environment: generator, driver, monitor, scoreboard and coverage, wired through a transaction-level communication map.",
+      "diagram": {
+        "steps": [
+          {
+            "t": "Specification → 8-bit ALU RTL",
+            "side": "arithmetic, logic, shift, rotate, compare"
+          },
+          {
+            "t": "Task 1: directed testbench",
+            "side": "10 tests against the operation table"
+          },
+          {
+            "t": "Task 2: class-based environment",
+            "side": "generator → driver → DUT → monitor → scoreboard"
+          },
+          {
+            "t": "Coverage + pass/fail counters"
+          },
+          {
+            "t": "QuestaSim regression",
+            "side": "1,000 checks"
+          }
+        ]
+      },
+      "decision": "Build the class-based environment by hand instead of reaching for UVM.",
+      "tradeoff": "There is no UVM phasing or reuse across blocks. In exchange the environment stays small enough to read and debug for a single block.",
+      "evaluation": "The QuestaSim regression recorded in the repository, with pass/fail counters and opcode coverage.",
+      "result": "1,000 checks passing in the class-based regression.",
+      "role": "Solo.",
+      "links": [
+        {
+          "label": "Repository",
+          "href": "https://github.com/engSalah-dot/8-Bit-ALU-RTL-Design-Directed-Verification"
+        }
+      ]
+    }
+  ],
+  "also": [
+    {
+      "title": "Transformer language model from scratch",
+      "href": "https://github.com/engSalah-dot/Transformer-LLM-From-Scratch",
+      "note": "attention, positional encoding, blocks and training loop written by hand in PyTorch"
+    },
+    {
+      "title": "Deep learning notebooks",
+      "href": "https://github.com/engSalah-dot/Deep-Learning-Projects",
+      "note": "chest X-ray classification with Grad-CAM, Fashion-MNIST"
+    },
+    {
+      "title": "Machine learning notebooks",
+      "href": "https://github.com/engSalah-dot/Machine-Learning-from-scratch-to-advanced",
+      "note": "regression, regularisation and classifier comparison"
+    }
+  ],
+  "skills": [
+    {
+      "area": "Languages",
+      "items": "Python, C/C++, TypeScript, SQL, MATLAB, SystemVerilog, Verilog"
+    },
+    {
+      "area": "Backend and data",
+      "items": "FastAPI, PostgreSQL, pgvector, ChromaDB, WebSockets, React, GitHub Actions, Git, Linux"
+    },
+    {
+      "area": "Machine learning and NLP",
+      "items": "PyTorch, TensorFlow, Keras, scikit-learn, Hugging Face, RAG, LLMs, NLP"
+    },
+    {
+      "area": "Verification",
+      "items": "UVM, constrained-random verification, functional coverage, testbench architecture"
+    }
+  ],
+  "experience": [
+    {
+      "when": "Oct 2026 — present",
+      "role": "Graduate Project Placement, Functional Verification",
+      "org": "Si-Vision, Cairo",
+      "points": [
+        "Four-week digital verification training: RTL, constrained-random stimulus, UVM, and a full ALU environment.",
+        "Verified a MIPI CSI controller in SystemVerilog against a written specification."
+      ]
+    },
+    {
+      "when": "Oct 2026 — present",
+      "role": "Graduate Project Placement, Coverage Closure",
+      "org": "Sylvaris AI",
+      "points": [
+        "Drove coverage closure on CovCloseAI, in a team building AI orchestration for verification flows."
+      ]
+    },
+    {
+      "when": "Aug 2026 — present",
+      "role": "NLP Trainee",
+      "org": "National Telecommunication Institute (NTI), Cairo",
+      "points": [
+        "Five-person team on Gemini EduRAG, a multimodal assistant that answers from PDFs and YouTube videos; owned the retrieval design and the work breakdown."
+      ]
+    },
+    {
+      "when": "Apr 2026 — May 2026",
+      "role": "Machine Learning Intern",
+      "org": "National Telecommunication Institute (NTI), Cairo",
+      "points": [
+        "Built and compared classification, regression and clustering models in scikit-learn and PyTorch."
+      ]
+    }
+  ],
+  "education": {
+    "school": "Capital University",
+    "note": "formerly Helwan University",
+    "degree": "B.Sc. Electronics and Communications Engineering",
+    "place": "Cairo, Egypt",
+    "expected": "June 2027",
+    "gpa": "3.2 / 4.0",
+    "coursework": "Digital logic design, computer architecture, signals and systems, digital IC design."
+  },
+  "certifications": [
+    {
+      "name": "Natural Language Processing (NLP), 120 hrs",
+      "issuer": "NTI",
+      "date": "Aug – Sep 2026"
+    },
+    {
+      "name": "Computer Vision",
+      "issuer": "Kaggle",
+      "date": "Aug 2026"
+    },
+    {
+      "name": "Intro to Deep Learning",
+      "issuer": "Kaggle",
+      "date": "Aug 2026"
+    },
+    {
+      "name": "AI and Machine Learning Foundations Level 1, 90 hrs",
+      "issuer": "ITI",
+      "date": "Jul – Aug 2026"
+    },
+    {
+      "name": "Machine Learning, 72 hrs",
+      "issuer": "NTI",
+      "date": "Apr – Jul 2026"
+    },
+    {
+      "name": "Generative AI with Large Language Models",
+      "issuer": "DeepLearning.AI",
+      "date": "May 2026"
+    },
+    {
+      "name": "Building LLM Apps",
+      "issuer": "NVIDIA",
+      "date": "2026"
+    },
+    {
+      "name": "Supervised and Unsupervised Machine Learning",
+      "issuer": "DeepLearning.AI",
+      "date": "2025"
+    }
+  ],
+  "certifications_url": "https://drive.google.com/drive/folders/16ZKArtAyzAgJijBTuYoszIzDBsSzuIuG"
+}

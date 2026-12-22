@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salah Ebied — AI/ML engineering and digital verification</title>
+<meta name="description" content="Salah Ebied builds retrieval and machine learning systems in Python and verifies hardware in SystemVerilog. Selected work: grounded drug-interaction retrieval, hand-gesture control, abstractive summarization and RTL verification.">
+<link rel="canonical" href="https://engsalah-dot.github.io/">
+<meta name="author" content="Salah Ebied">
+<meta name="theme-color" content="#0A0B0D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salah Ebied — AI/ML engineering and digital verification">
+<meta property="og:description" content="Salah Ebied builds retrieval and machine learning systems in Python and verifies hardware in SystemVerilog. Selected work: grounded drug-interaction retrieval, hand-gesture control, abstractive summarization and RTL verification.">
+<meta property="og:url" content="https://engsalah-dot.github.io/">
+<meta property="og:image" content="https://engsalah-dot.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salah Ebied — AI/ML engineering and digital verification">
+<meta name="twitter:description" content="Salah Ebied builds retrieval and machine learning systems in Python and verifies hardware in SystemVerilog. Selected work: grounded drug-interaction retrieval, hand-gesture control, abstractive summarization and RTL verification.">
+<meta name="twitter:image" content="https://engsalah-dot.github.io/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.dataset.theme=t;}}catch(e){}
+document.documentElement.classList.add('js');})();</script>
+<style>
+:root{
+  --bg:#0A0B0D; --fg:#F2F3F5; --muted:#9AA0A6; --line:#23262B; --panel:#101215;
+  --accent:#C8752A; --accent-soft:rgba(200,117,42,.14);
+}
+html[data-theme="light"]{
+  --bg:#F7F7F4; --fg:#14161A; --muted:#5C6169; --line:#D9DAD5; --panel:#EFEFEA;
+  --accent:#8F4B12; --accent-soft:rgba(143,75,18,.10);
+}
+@font-face{font-family:"Space Grotesk";src:url("assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight:100 800;font-style:normal;font-display:swap}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"ss01" 1;transition:background .25s ease,color .25s ease
+}
+h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15;letter-spacing:-.02em}
+p{margin:0}
+ul,dl,dd{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .18s ease,color .18s ease}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.dim{color:var(--muted)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--fg);color:var(--bg);padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.grid{max-width:1180px;margin:0 auto;padding:0 32px}
+@media (max-width:640px){.grid{padding:0 20px}}
+
+/* ---------- bar ---------- */
+.bar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.brand{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+.bar nav{display:flex;gap:24px;font-size:13px;letter-spacing:.02em}
+.bar nav a{color:var(--muted)}
+.bar nav a:hover{color:var(--fg)}
+#theme{background:none;border:1px solid var(--line);color:var(--muted);cursor:pointer;
+  font-size:11px;letter-spacing:.12em;padding:7px 10px;border-radius:2px;min-width:74px}
+#theme:hover{color:var(--fg);border-color:var(--accent)}
+@media (max-width:720px){.bar nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:92px 0 84px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr 320px;gap:64px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(42px,7.2vw,80px);letter-spacing:-.045em;margin-top:18px}
+.hero .sentence{font-size:clamp(18px,2.3vw,22px);line-height:1.5;color:var(--fg);max-width:620px;margin-top:22px}
+.hero .avail{color:var(--muted);font-size:15px;margin-top:16px;max-width:520px}
+.hero .links{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero .links a{border-bottom:1px solid var(--line);padding-bottom:3px}
+.hero .links a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.portrait{margin:0}
+.portrait img{display:block;width:100%;height:auto;border-radius:2px;border:1px solid var(--line);
+  filter:saturate(.96);background:var(--panel)}
+@media (max-width:900px){.portrait{max-width:260px}}
+
+/* ---------- sections ---------- */
+.sec{padding:104px 0;border-top:1px solid var(--line)}
+.sec-grid{display:grid;grid-template-columns:190px 1fr;gap:56px}
+.sec:first-of-type{border-top:0}
+.sec .label{position:sticky;top:88px;align-self:start;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec>.label .num{color:var(--accent);margin-right:6px}
+@media (max-width:900px){
+  .sec{padding:64px 0}
+  .sec-grid{grid-template-columns:1fr;gap:28px}
+  .sec .label{position:static}
+}
+.intro{font-size:18px;color:var(--muted);max-width:600px;margin-bottom:48px;line-height:1.6}
+
+/* ---------- case studies ---------- */
+.case{padding:44px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:0}
+.case h3{font-size:clamp(21px,2.6vw,28px);letter-spacing:-.025em}
+.stack{font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin-top:12px;text-transform:uppercase}
+.spec{margin-top:26px}
+.spec>div{display:grid;grid-template-columns:132px 1fr;gap:26px;padding:16px 0;border-top:1px solid var(--line)}
+.spec dt{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.spec dd{font-size:16px;line-height:1.7;color:var(--fg)}
+@media (max-width:640px){.spec>div{grid-template-columns:1fr;gap:8px}}
+.tradeoff{margin-top:10px;color:var(--muted);font-size:15px}
+.tradeoff .mono{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-right:6px}
+.metric{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--accent);font-size:15px;letter-spacing:.01em}
+.diagram{margin:18px 0 0;padding:20px 18px;border:1px solid var(--line);background:var(--panel);border-radius:2px;overflow-x:auto}
+.diagram-svg{display:block;width:100%;min-width:520px;height:auto;color:var(--fg)}
+.dg-t{font-family:"Space Grotesk",sans-serif;font-size:13px;fill:currentColor}
+.dg-s{font-family:"JetBrains Mono",monospace;font-size:10.5px;fill:var(--muted)}
+.case-links{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.case-links a{border-bottom:1px solid var(--line);padding-bottom:3px}
+.case-links a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.also{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.label-sm{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.also li{padding:7px 0;font-size:15.5px}
+.also li a{border-bottom:1px solid var(--line)}
+.also li a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill{background:var(--bg);padding:26px 24px}
+.skill h3{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:400}
+.skill p{margin-top:12px;font-size:15.5px;line-height:1.8;color:var(--fg)}
+@media (max-width:760px){.skills{grid-template-columns:1fr}}
+
+/* ---------- experience ---------- */
+.job{display:grid;grid-template-columns:190px 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job .when{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.job h3{font-size:18px}
+.job .org{color:var(--accent);font-size:14.5px;margin-top:5px}
+.job ul{margin-top:12px;display:grid;gap:8px}
+.job li{position:relative;padding-left:16px;font-size:15.5px;line-height:1.65;color:var(--muted)}
+.job li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:1px;background:var(--muted)}
+@media (max-width:640px){.job{grid-template-columns:1fr;gap:10px}}
+
+/* ---------- education ---------- */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.edu-grid h3{font-size:20px}
+.edu-grid .org{color:var(--accent);margin-top:6px;font-size:15px}
+.edu-grid .note{color:var(--muted);font-size:14px;margin-top:4px}
+.kv div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.kv dt{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.kv dd{color:var(--fg)}
+@media (max-width:760px){.edu-grid{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- certs ---------- */
+.certs{margin-top:44px}
+.certs .label-sm{margin-bottom:10px}
+.cert{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.cert .mono{font-size:11.5px;letter-spacing:.04em;white-space:nowrap;padding-top:3px}
+.certs-foot{margin-top:20px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- contact ---------- */
+.contact-block{max-width:640px}
+.contact-block h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em}
+.contact-block p{margin-top:18px;color:var(--muted);font-size:16.5px}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.contact-links a{border-bottom:1px solid var(--line);padding-bottom:3px}
+.contact-links a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(--muted)}
+.foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- motion ---------- */
+.reveal.pre{opacity:0;transform:translateY(14px)}
+.reveal.pre.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+@media (prefers-reduced-motion:reduce){
+  .reveal.pre,.reveal.pre.in{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{.bar,#theme,.case-links,.contact-links,.links{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="grid bar-inner">
+    <a class="brand mono" href="#top">Salah Ebied</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" class="mono" type="button" aria-pressed="false">LIGHT</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="grid hero-grid">
+      <div>
+        <p class="kicker mono">Cairo, Egypt</p>
+        <h1>Salah Ebied</h1>
+        <p class="sentence">I build retrieval and machine learning systems in Python, and I verify hardware in SystemVerilog.</p>
+        <p class="avail">Open to internships and graduate roles in machine learning, NLP and digital verification.</p>
+        <div class="links mono">
+          <a href="mailto:salahebied82@gmail.com">Email</a>
+          <a href="https://github.com/engSalah-dot" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a>
+          <a href="https://www.linkedin.com/in/salah-ebied-3138241b1" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span></a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/salah.jpg" width="900" height="1125" alt="Portrait of Salah Ebied" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+   <div class="grid sec-grid">
+    <h2 class="label"><span class="num">01</span>/ Work</h2>
+    <div>
+      <p class="intro">Four systems, each with the thing that proves it works: a jury result, a measured score, a passing regression, or a working application.</p>
+      
+        <article class="case reveal" id="hakeem">
+          <h3>Hakeem AI — grounded drug–drug interaction assistant</h3>
+          <p class="stack">Python · FastAPI · PostgreSQL · pgvector · RAG · Next.js</p>
+          <dl class="spec"><div><dt>Problem</dt><dd><p>An assistant that answers drug-interaction questions from a language model alone will eventually invent an interaction. In a medication-safety tool, that is the failure that matters most.</p></dd></div><div><dt>Approach</dt><dd><p>Every query is screened by a safety gate before any retrieval runs, then checked against DDInter deterministically before semantic search. Two-drug questions are answered only from retrieved evidence that names both drugs, with a live openFDA fallback when local evidence is missing.</p><figure class="diagram"><svg class="diagram-svg" viewBox="0 0 760 490" role="img" aria-label="Block diagram of the approach" preserveAspectRatio="xMinYMin meet"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs><rect x="0.5" y="6.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="33.5" class="dg-t">Question</text><line x1="200.0" y1="54" x2="200.0" y2="74" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="78.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="105.5" class="dg-t">Safety gate</text><line x1="414" y1="101.0" x2="434" y2="101.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="105.0" class="dg-s">urgent symptom → scripted safety answer</text><line x1="200.0" y1="126" x2="200.0" y2="146" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="150.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="177.5" class="dg-t">DDInter exact pair lookup</text><line x1="414" y1="173.0" x2="434" y2="173.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="177.0" class="dg-s">deterministic, before any embedding</text><line x1="200.0" y1="198" x2="200.0" y2="218" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="222.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="249.5" class="dg-t">Hybrid retrieval: dense + lexical</text><line x1="414" y1="245.0" x2="434" y2="245.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="249.0" class="dg-s">EDA CSV + formulary PDF chunks</text><line x1="200.0" y1="270" x2="200.0" y2="290" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="294.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="321.5" class="dg-t">Reciprocal rank fusion → cross-encoder rerank</text><line x1="200.0" y1="342" x2="200.0" y2="362" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="366.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="393.5" class="dg-t">Grounding gate: both drugs named in evidence?</text><line x1="414" y1="389.0" x2="434" y2="389.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="393.0" class="dg-s">no → refuse</text><line x1="200.0" y1="414" x2="200.0" y2="434" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="438.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="465.5" class="dg-t">Answer from evidence</text><line x1="414" y1="461.0" x2="434" y2="461.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="465.0" class="dg-s">or openFDA label fallback</text></svg></figure></dd></div><div><dt>Key decision</dt><dd><p>Make grounding a hard gate rather than a prompt instruction: if no retrieved passage names both drugs together, the system refuses.</p><p class="tradeoff"><span class="mono">Trade-off</span> It refuses more questions than a plain RAG pipeline would. In exchange, no answer is produced without evidence that names both drugs.</p></dd></div><div><dt>Evaluation</dt><dd><p>Judged at the Instant × Orange Digital Center hackathon.</p></dd></div><div><dt>Result</dt><dd><p class="metric">1st place, Instant × Orange Digital Center Hackathon.</p></dd></div><div><dt>Role</dt><dd><p>Team of five. My part was the retrieval design and the grounding gate.</p></dd></div></dl>
+          <div class="case-links"><a href="https://hakeem-ai-sable.vercel.app" target="_blank" rel="noopener">Live demo<span aria-hidden="true"> ↗</span></a><a href="https://github.com/AMRYB/Hakeem-Ai" target="_blank" rel="noopener">Team repository<span aria-hidden="true"> ↗</span></a></div>
+        </article>
+        <article class="case reveal" id="gesture">
+          <h3>Gesture X — hand-gesture control of the mouse</h3>
+          <p class="stack">React · TypeScript · Vite · FastAPI · OpenCV · MediaPipe</p>
+          <dl class="spec"><div><dt>Problem</dt><dd><p>Gesture-control demos usually push camera frames to a cloud vision API. That adds latency and sends a live video stream off the machine.</p></dd></div><div><dt>Approach</dt><dd><p>A React and TypeScript front end owns the camera and streams bounded JPEG frames over a loopback WebSocket to a FastAPI backend. OpenCV decodes each frame, MediaPipe extracts 21 hand landmarks, one shared preprocessing path feeds a trained MLP, and temporal stabilisation decides when a gesture is real before any pointer action fires.</p><figure class="diagram"><svg class="diagram-svg" viewBox="0 0 760 490" role="img" aria-label="Block diagram of the approach" preserveAspectRatio="xMinYMin meet"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs><rect x="0.5" y="6.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="33.5" class="dg-t">React + TypeScript front end</text><line x1="414" y1="29.0" x2="434" y2="29.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="33.0" class="dg-s">camera, start / stop, theme</text><line x1="200.0" y1="54" x2="200.0" y2="74" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="78.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="105.5" class="dg-t">Loopback WebSocket</text><line x1="414" y1="101.0" x2="434" y2="101.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="105.0" class="dg-s">bounded JPEG frames, 127.0.0.1</text><line x1="200.0" y1="126" x2="200.0" y2="146" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="150.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="177.5" class="dg-t">FastAPI + OpenCV decode</text><line x1="414" y1="173.0" x2="434" y2="173.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="177.0" class="dg-s">no cloud call</text><line x1="200.0" y1="198" x2="200.0" y2="218" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="222.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="249.5" class="dg-t">MediaPipe Hands → 21 landmarks</text><line x1="200.0" y1="270" x2="200.0" y2="290" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="294.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="321.5" class="dg-t">Shared preprocessing → MLP classifier</text><line x1="200.0" y1="342" x2="200.0" y2="362" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="366.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="393.5" class="dg-t">Temporal stabilisation</text><line x1="414" y1="389.0" x2="434" y2="389.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="393.0" class="dg-s">rejects one-frame spikes</text><line x1="200.0" y1="414" x2="200.0" y2="434" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="438.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="465.5" class="dg-t">Pointer / media action</text><line x1="414" y1="461.0" x2="434" y2="461.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="465.0" class="dg-s">emergency stop releases any drag</text></svg></figure></dd></div><div><dt>Key decision</dt><dd><p>Keep the entire pipeline local: two processes on the machine, loopback only.</p><p class="tradeoff"><span class="mono">Trade-off</span> It only works on the machine it runs on. Nothing is remote, and no camera frame leaves the device.</p></dd></div><div><dt>Evaluation</dt><dd><p>Run end to end in the browser on Windows: camera start and stop, first-frame readiness, prediction, pointer control, and the emergency stop.</p></dd></div><div><dt>Result</dt><dd><p class="metric">A working two-process application.</p></dd></div><div><dt>Role</dt><dd><p>Solo.</p></dd></div></dl>
+          <div class="case-links"><a href="https://github.com/engSalah-dot/Cat_Got_Your_Mouse" target="_blank" rel="noopener">Repository<span aria-hidden="true"> ↗</span></a></div>
+        </article>
+        <article class="case reveal" id="summarization">
+          <h3>Abstractive summarization of conversations</h3>
+          <p class="stack">PyTorch · Hugging Face Transformers · Streamlit</p>
+          <dl class="spec"><div><dt>Problem</dt><dd><p>Long conversations are slow to read, and a summarizer that runs past its input window starts copying the input instead of summarizing it.</p></dd></div><div><dt>Approach</dt><dd><p>A modular pipeline: ingestion, validation and transformation, fine-tuning on 16K+ SAMSum dialogues, ROUGE evaluation, then a Streamlit app that splits long text into chunks of about 350 words, summarizes each one and merges the results.</p><figure class="diagram"><svg class="diagram-svg" viewBox="0 0 760 346" role="img" aria-label="Block diagram of the approach" preserveAspectRatio="xMinYMin meet"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs><rect x="0.5" y="6.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="33.5" class="dg-t">SAMSum dialogues</text><line x1="414" y1="29.0" x2="434" y2="29.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="33.0" class="dg-s">16K+ conversations</text><line x1="200.0" y1="54" x2="200.0" y2="74" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="78.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="105.5" class="dg-t">Ingest → validate → transform</text><line x1="200.0" y1="126" x2="200.0" y2="146" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="150.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="177.5" class="dg-t">Fine-tune a 60M-parameter encoder–decoder</text><line x1="414" y1="173.0" x2="434" y2="173.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="177.0" class="dg-s">task prefix kept at train and inference</text><line x1="200.0" y1="198" x2="200.0" y2="218" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="222.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="249.5" class="dg-t">Evaluate: ROUGE on 819 test samples</text><line x1="200.0" y1="270" x2="200.0" y2="290" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="294.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="321.5" class="dg-t">Streamlit: chunk ≈350 words → summarize → merge</text></svg></figure></dd></div><div><dt>Key decision</dt><dd><p>Fine-tune a 60M-parameter T5-small rather than a large backbone.</p><p class="tradeoff"><span class="mono">Trade-off</span> It lands within about two ROUGE points of models several times its size, at a fraction of the training and serving cost.</p></dd></div><div><dt>Evaluation</dt><dd><p>ROUGE on the 819-sample SAMSum test set, with convergence checked every 500 steps.</p></dd></div><div><dt>Result</dt><dd><p class="metric">ROUGE-1 0.474, ROUGE-2 0.231, ROUGE-L 0.392.</p></dd></div><div><dt>Role</dt><dd><p>Solo.</p></dd></div></dl>
+          <div class="case-links"><a href="https://github.com/engSalah-dot/Text-Summarization" target="_blank" rel="noopener">Repository<span aria-hidden="true"> ↗</span></a></div>
+        </article>
+        <article class="case reveal" id="rtl">
+          <h3>RTL-Forge — 8-bit ALU and its verification environment</h3>
+          <p class="stack">SystemVerilog · QuestaSim</p>
+          <dl class="spec"><div><dt>Problem</dt><dd><p>An ALU is easy to write and easy to get wrong. The work is proving it against a specification, operation by operation.</p></dd></div><div><dt>Approach</dt><dd><p>A synthesizable 8-bit ALU in SystemVerilog, a directed testbench against the operation table, then a class-based, non-UVM environment: generator, driver, monitor, scoreboard and coverage, wired through a transaction-level communication map.</p><figure class="diagram"><svg class="diagram-svg" viewBox="0 0 760 346" role="img" aria-label="Block diagram of the approach" preserveAspectRatio="xMinYMin meet"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs><rect x="0.5" y="6.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="33.5" class="dg-t">Specification → 8-bit ALU RTL</text><line x1="414" y1="29.0" x2="434" y2="29.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="33.0" class="dg-s">arithmetic, logic, shift, rotate, compare</text><line x1="200.0" y1="54" x2="200.0" y2="74" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="78.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="105.5" class="dg-t">Task 1: directed testbench</text><line x1="414" y1="101.0" x2="434" y2="101.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="105.0" class="dg-s">10 tests against the operation table</text><line x1="200.0" y1="126" x2="200.0" y2="146" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="150.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="177.5" class="dg-t">Task 2: class-based environment</text><line x1="414" y1="173.0" x2="434" y2="173.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="177.0" class="dg-s">generator → driver → DUT → monitor → scoreboard</text><line x1="200.0" y1="198" x2="200.0" y2="218" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="222.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="249.5" class="dg-t">Coverage + pass/fail counters</text><line x1="200.0" y1="270" x2="200.0" y2="290" stroke="currentColor" stroke-opacity="0.32" marker-end="url(#ar)"/><rect x="0.5" y="294.5" width="400" height="46" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.28"/><text x="16" y="321.5" class="dg-t">QuestaSim regression</text><line x1="414" y1="317.0" x2="434" y2="317.0" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 3"/><text x="442" y="321.0" class="dg-s">1,000 checks</text></svg></figure></dd></div><div><dt>Key decision</dt><dd><p>Build the class-based environment by hand instead of reaching for UVM.</p><p class="tradeoff"><span class="mono">Trade-off</span> There is no UVM phasing or reuse across blocks. In exchange the environment stays small enough to read and debug for a single block.</p></dd></div><div><dt>Evaluation</dt><dd><p>The QuestaSim regression recorded in the repository, with pass/fail counters and opcode coverage.</p></dd></div><div><dt>Result</dt><dd><p class="metric">1,000 checks passing in the class-based regression.</p></dd></div><div><dt>Role</dt><dd><p>Solo.</p></dd></div></dl>
+          <div class="case-links"><a href="https://github.com/engSalah-dot/8-Bit-ALU-RTL-Design-Directed-Verification" target="_blank" rel="noopener">Repository<span aria-hidden="true"> ↗</span></a></div>
+        </article><div class="also reveal"><p class="mono label-sm">Also on GitHub</p><ul><li><a href="https://github.com/engSalah-dot/Transformer-LLM-From-Scratch" target="_blank" rel="noopener">Transformer language model from scratch</a> <span class="dim">— attention, positional encoding, blocks and training loop written by hand in PyTorch</span></li><li><a href="https://github.com/engSalah-dot/Deep-Learning-Projects" target="_blank" rel="noopener">Deep learning notebooks</a> <span class="dim">— chest X-ray classification with Grad-CAM, Fashion-MNIST</span></li><li><a href="https://github.com/engSalah-dot/Machine-Learning-from-scratch-to-advanced" target="_blank" rel="noopener">Machine learning notebooks</a> <span class="dim">— regression, regularisation and classifier comparison</span></li></ul></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" id="skills">
+   <div class="grid sec-grid">
+    <h2 class="label"><span class="num">02</span>/ Skills</h2>
+    <div>
+      <p class="intro">Grouped by area, no percentages. What I use, and what I have used in the work above.</p>
+      <div class="skills"><div class="skill reveal"><h3 class="mono">Languages</h3><p>Python, C/C++, TypeScript, SQL, MATLAB, SystemVerilog, Verilog</p></div><div class="skill reveal"><h3 class="mono">Backend and data</h3><p>FastAPI, PostgreSQL, pgvector, ChromaDB, WebSockets, React, GitHub Actions, Git, Linux</p></div><div class="skill reveal"><h3 class="mono">Machine learning and NLP</h3><p>PyTorch, TensorFlow, Keras, scikit-learn, Hugging Face, RAG, LLMs, NLP</p></div><div class="skill reveal"><h3 class="mono">Verification</h3><p>UVM, constrained-random verification, functional coverage, testbench architecture</p></div></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" id="experience">
+   <div class="grid sec-grid">
+    <h2 class="label"><span class="num">03</span>/ Experience</h2>
+    <div>
+        <div class="job reveal">
+          <p class="when mono">Oct 2026 — present</p>
+          <div><h3>Graduate Project Placement, Functional Verification</h3><p class="org">Si-Vision, Cairo</p><ul><li>Four-week digital verification training: RTL, constrained-random stimulus, UVM, and a full ALU environment.</li><li>Verified a MIPI CSI controller in SystemVerilog against a written specification.</li></ul></div>
+        </div>
+        <div class="job reveal">
+          <p class="when mono">Oct 2026 — present</p>
+          <div><h3>Graduate Project Placement, Coverage Closure</h3><p class="org">Sylvaris AI</p><ul><li>Drove coverage closure on CovCloseAI, in a team building AI orchestration for verification flows.</li></ul></div>
+        </div>
+        <div class="job reveal">
+          <p class="when mono">Aug 2026 — present</p>
+          <div><h3>NLP Trainee</h3><p class="org">National Telecommunication Institute (NTI), Cairo</p><ul><li>Five-person team on Gemini EduRAG, a multimodal assistant that answers from PDFs and YouTube videos; owned the retrieval design and the work breakdown.</li></ul></div>
+        </div>
+        <div class="job reveal">
+          <p class="when mono">Apr 2026 — May 2026</p>
+          <div><h3>Machine Learning Intern</h3><p class="org">National Telecommunication Institute (NTI), Cairo</p><ul><li>Built and compared classification, regression and clustering models in scikit-learn and PyTorch.</li></ul></div>
+        </div></div>
+   </div>
+  </section>
+
+  <section class="sec" id="education">
+   <div class="grid sec-grid">
+    <h2 class="label"><span class="num">04</span>/ Education</h2>
+    <div>
+      
+    <div class="edu-grid reveal">
+      <div>
+        <h3>Capital University</h3>
+        <p class="org">B.Sc. Electronics and Communications Engineering · Cairo, Egypt</p>
+        <p class="note">formerly Helwan University.</p>
+      </div>
+      <dl class="kv">
+        <div><dt>Expected graduation</dt><dd class="mono">June 2027</dd></div>
+        <div><dt>GPA</dt><dd class="mono">3.2 / 4.0</dd></div>
+        <div><dt>Coursework</dt><dd>Digital logic design, computer architecture, signals and systems, digital IC design.</dd></div>
+      </dl>
+    </div>
+      <div class="certs reveal">
+        <p class="mono label-sm">Certifications</p>
+        <div class="cert"><span>Natural Language Processing (NLP), 120 hrs</span><span class="mono dim">NTI · Aug – Sep 2026</span></div><div class="cert"><span>Computer Vision</span><span class="mono dim">Kaggle · Aug 2026</span></div><div class="cert"><span>Intro to Deep Learning</span><span class="mono dim">Kaggle · Aug 2026</span></div><div class="cert"><span>AI and Machine Learning Foundations Level 1, 90 hrs</span><span class="mono dim">ITI · Jul – Aug 2026</span></div><div class="cert"><span>Machine Learning, 72 hrs</span><span class="mono dim">NTI · Apr – Jul 2026</span></div><div class="cert"><span>Generative AI with Large Language Models</span><span class="mono dim">DeepLearning.AI · May 2026</span></div><div class="cert"><span>Building LLM Apps</span><span class="mono dim">NVIDIA · 2026</span></div><div class="cert"><span>Supervised and Unsupervised Machine Learning</span><span class="mono dim">DeepLearning.AI · 2025</span></div>
+        <p class="certs-foot mono"><a href="https://drive.google.com/drive/folders/16ZKArtAyzAgJijBTuYoszIzDBsSzuIuG" target="_blank" rel="noopener">Full certificate scans on Google Drive<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" id="contact">
+   <div class="grid sec-grid">
+    <h2 class="label"><span class="num">05</span>/ Contact</h2>
+    <div class="contact-block reveal">
+      <h2>Get in touch</h2>
+      <p>Open to internships and graduate roles in machine learning, NLP and digital verification. The fastest way to reach me is email.</p>
+      <div class="contact-links mono">
+        <a href="mailto:salahebied82@gmail.com">salahebied82@gmail.com</a>
+        <a href="https://www.linkedin.com/in/salah-ebied-3138241b1" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span></a>
+        <a href="https://github.com/engSalah-dot" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </div>
+   </div>
+  </section>
+</main>
+
+<footer>
+  <div class="grid foot-inner mono">
+    <span>© Salah Ebied · Cairo, Egypt</span>
+    <span>Hand-written HTML and CSS. No framework, no tracking.</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function label(){btn.textContent = root.dataset.theme === 'light' ? 'DARK' : 'LIGHT';
+    btn.setAttribute('aria-pressed', root.dataset.theme === 'light' ? 'true' : 'false');}
+  try{var saved=localStorage.getItem('theme'); if(saved){root.dataset.theme=saved;}}catch(err){}
+  label();
+  btn.addEventListener('click',function(){
+    var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme=next; try{localStorage.setItem('theme',next);}catch(err){}
+    label();
+  });
+  var pending=[];
+  document.querySelectorAll('.reveal').forEach(function(n){
+    if(n.getBoundingClientRect().top > window.innerHeight*0.92){ n.classList.add('pre'); pending.push(n); }
+  });
+  if(!pending.length){ return; }
+  function check(){
+    for(var i=pending.length-1;i>=0;i--){
+      var n=pending[i];
+      if(n.getBoundingClientRect().top < window.innerHeight*0.96){ n.classList.add('in'); pending.splice(i,1); }
+    }
+    if(!pending.length){ window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
+  }
+  var ticking=false;
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ check(); ticking=false; }); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  check();
+})();
+</script>
+</body>
+</html>
