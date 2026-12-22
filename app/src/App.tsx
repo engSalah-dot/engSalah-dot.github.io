@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import {
   meta,
   summary,
@@ -15,7 +15,10 @@ import {
 
 type Theme = "light" | "dark";
 
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 function useTheme() {
+  const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<Theme>(() => {
     try {
       const stored = localStorage.getItem("theme");
@@ -35,7 +38,9 @@ function useTheme() {
     }
   }, [theme]);
 
-  return { theme, toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) };
+  useIsomorphicLayoutEffect(() => setMounted(true), []);
+
+  return { theme, mounted, toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) };
 }
 
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
@@ -74,7 +79,7 @@ function Links({ links }: { links: Link[] }) {
 }
 
 export default function App() {
-  const { theme, toggle } = useTheme();
+  const { theme, mounted, toggle } = useTheme();
 
   return (
     <div className="page">
@@ -83,10 +88,10 @@ export default function App() {
           className="theme"
           type="button"
           onClick={toggle}
-          aria-pressed={theme === "dark"}
-          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          aria-pressed={mounted ? theme === "dark" : undefined}
+          aria-label={mounted && theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
         >
-          {theme === "dark" ? "Light" : "Dark"}
+          {mounted ? (theme === "dark" ? "Light" : "Dark") : "Theme"}
         </button>
       </div>
 
