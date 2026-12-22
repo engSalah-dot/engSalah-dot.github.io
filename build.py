@@ -52,6 +52,7 @@ def cases_html():
         <article class="case reveal" id="{e(c["id"])}">
           <h3>{e(c["title"])}</h3>
           <p class="stack">{e(c["stack"])}</p>
+          <p class="lede">{e(c["summary"])}</p>
           <dl class="spec">{rows}</dl>
           <div class="case-links">{links}</div>
         </article>''')
@@ -77,6 +78,15 @@ def exp_html():
           <div><h3>{e(j["role"])}</h3><p class="org">{e(j["org"])}</p><ul>{pts}</ul></div>
         </div>''')
     return "".join(out)
+
+def training_html():
+    rows = "".join(
+        f'<div class="train"><p class="when mono">{e(t["when"])}</p>'
+        f'<div><p class="tt"><span class="tname">{e(t["title"])}</span> <span class="dim">— {e(t["org"])}</span></p>'
+        f'<p class="tnote">{e(t["note"])}</p></div></div>'
+        for t in C["training"])
+    return ('<div class="training"><p class="mono label-sm">Training and programmes</p>'
+            f'{rows}</div>')
 
 def certs_html():
     rows = "".join(
@@ -183,6 +193,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .case{padding:44px 0;border-top:1px solid var(--line)}
 .case:first-of-type{border-top:0;padding-top:0}
 .case h3{font-size:clamp(21px,2.6vw,28px);letter-spacing:-.025em}
+.lede{font-size:16.5px;line-height:1.6;color:var(--muted);margin-top:14px;max-width:62ch}
+.training{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.training .label-sm{margin-bottom:4px}
+.train{display:grid;grid-template-columns:190px 1fr;gap:32px;padding:9px 0}
+.train .tt{font-size:15.5px;line-height:1.5}
+.train .tname{color:var(--fg);font-weight:500}
+.train .tnote{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.55}
+@media (max-width:640px){.train{grid-template-columns:1fr;gap:3px}}
 .stack{font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin-top:12px;text-transform:uppercase}
 .spec{margin-top:26px}
 .spec>div{display:grid;grid-template-columns:132px 1fr;gap:26px;padding:16px 0;border-top:1px solid var(--line)}
@@ -382,7 +400,7 @@ PAGE = f"""<!DOCTYPE html>
   <section class="sec" id="experience">
    <div class="grid sec-grid">
     <h2 class="label"><span class="num">03</span>/ Experience</h2>
-    <div>{exp_html()}</div>
+    <div>{exp_html()}{training_html()}</div>
    </div>
   </section>
 

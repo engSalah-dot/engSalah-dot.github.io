@@ -20,7 +20,7 @@
     {
       "id": "hakeem",
       "title": "Hakeem AI — grounded drug–drug interaction assistant",
-      "stack": "Python · FastAPI · PostgreSQL · pgvector · RAG · Next.js",
+      "stack": "Python · FastAPI · ChromaDB · RAG · Next.js",
       "problem": "An assistant that answers drug-interaction questions from a language model alone will eventually invent an interaction. In a medication-safety tool, that is the failure that matters most.",
       "approach": "Every query is screened by a safety gate before any retrieval runs, then checked against DDInter deterministically before semantic search. Two-drug questions are answered only from retrieved evidence that names both drugs, with a live openFDA fallback when local evidence is missing.",
       "diagram": {
@@ -38,7 +38,7 @@
           },
           {
             "t": "Hybrid retrieval: dense + lexical",
-            "side": "EDA CSV + formulary PDF chunks"
+            "side": "EDA + DDInter, stored in ChromaDB"
           },
           {
             "t": "Reciprocal rank fusion → cross-encoder rerank"
@@ -57,7 +57,7 @@
       "tradeoff": "It refuses more questions than a plain RAG pipeline would. In exchange, no answer is produced without evidence that names both drugs.",
       "evaluation": "Judged at the Instant × Orange Digital Center hackathon.",
       "result": "1st place, Instant × Orange Digital Center Hackathon.",
-      "role": "Team of five. My part was the retrieval design and the grounding gate.",
+      "role": "Team lead of five. I designed the retrieval architecture, sourced and structured the EDA and DDInter data, added voice input and per-answer source citations, and led the technical decisions, the task split and the final presentation.",
       "links": [
         {
           "label": "Live demo",
@@ -67,7 +67,8 @@
           "label": "Team repository",
           "href": "https://github.com/AMRYB/Hakeem-Ai"
         }
-      ]
+      ],
+      "summary": "A drug-interaction assistant that refuses to answer without evidence. First place at the Instant × Orange Digital Center hackathon."
     },
     {
       "id": "gesture",
@@ -115,7 +116,8 @@
           "label": "Repository",
           "href": "https://github.com/engSalah-dot/Cat_Got_Your_Mouse"
         }
-      ]
+      ],
+      "summary": "A local Windows app that drives the mouse from hand gestures, with no cloud in the loop."
     },
     {
       "id": "summarization",
@@ -154,7 +156,8 @@
           "label": "Repository",
           "href": "https://github.com/engSalah-dot/Text-Summarization"
         }
-      ]
+      ],
+      "summary": "A fine-tuned summarizer served behind an app that chunks long conversations before summarizing them."
     },
     {
       "id": "rtl",
@@ -195,7 +198,8 @@
           "label": "Repository",
           "href": "https://github.com/engSalah-dot/8-Bit-ALU-RTL-Design-Directed-Verification"
         }
-      ]
+      ],
+      "summary": "An 8-bit ALU proved against its specification with a hand-built class-based verification environment."
     }
   ],
   "also": [
@@ -236,44 +240,39 @@
   "experience": [
     {
       "when": "Oct 2026 — present",
-      "role": "Graduate Project Placement, Functional Verification",
-      "org": "Si-Vision, Cairo",
+      "role": "Graduation Project, Functional Verification",
+      "org": "Si-Vision · Cairo",
       "points": [
-        "Four-week digital verification training: RTL, constrained-random stimulus, UVM, and a full ALU environment.",
-        "Verified a MIPI CSI controller in SystemVerilog against a written specification."
+        "Functional verification of a MIPI CSI controller in SystemVerilog against a written specification, under the guidance of industry verification engineers.",
+        "Completed a four-week digital verification training: RTL, constrained-random stimulus, UVM and a full ALU environment."
       ]
     },
     {
       "when": "Oct 2026 — present",
-      "role": "Graduate Project Placement, Coverage Closure",
-      "org": "Sylvaris AI",
+      "role": "Graduation Project, Coverage Closure",
+      "org": "Sylvaris AI · Cairo",
       "points": [
-        "Drove coverage closure on CovCloseAI, in a team building AI orchestration for verification flows."
+        "Developing CovCloseAI, an AI-powered tool that accelerates coverage closure."
       ]
     },
     {
       "when": "Aug 2026 — present",
-      "role": "NLP Trainee",
-      "org": "National Telecommunication Institute (NTI), Cairo",
+      "role": "Team Lead, AI Hackathon — 1st Place",
+      "org": "Instant & Orange Digital Center · Giza",
       "points": [
-        "Five-person team on Gemini EduRAG, a multimodal assistant that answers from PDFs and YouTube videos; owned the retrieval design and the work breakdown."
+        "Led a five-person team to first place with a RAG-powered medical assistant for drug–drug interaction checking.",
+        "Designed the RAG architecture on ChromaDB for source-grounded answers, and sourced and structured the medical data from the Egyptian Drug Authority and DDInter.",
+        "Added voice input for spoken questions and source citation on every answer, then led the technical decisions, the task distribution and the final presentation to the judges."
       ]
     },
     {
-      "when": "Apr 2026 — May 2026",
-      "role": "Machine Learning Intern",
-      "org": "National Telecommunication Institute (NTI), Cairo",
+      "when": "Aug 2026 — Sep 2026",
+      "role": "NLP Trainee — AI/Technical Lead, EduChat",
+      "org": "National Telecommunication Institute (NTI) · Giza",
       "points": [
-        "Built and compared classification, regression and clustering models in scikit-learn and PyTorch."
-      ]
-    },
-    {
-      "when": "Oct 2024 — present",
-      "role": "Academic and Projects Volunteer",
-      "org": "Pixels Helwan Student Branch",
-      "points": [
-        "Supported academic research efforts across multiple engineering topics.",
-        "Helped coordinate and manage project-related activities for over 50 team members."
+        "Technical lead on EduChat, a multimodal educational assistant built by a five-person team.",
+        "Designed the RAG architecture over PDFs and YouTube transcripts: chunking, embeddings and storage in ChromaDB, with Gemini as the primary model and Groq as fallback.",
+        "Built the educational podcast feature that turns retrieved material into audio with Gemini TTS, and owned the AI pipeline end to end alongside frontend and backend integration."
       ]
     },
     {
@@ -283,8 +282,16 @@
       "points": [
         "Volunteered as an ML instructor, delivering hands-on machine learning workshops to fellow students.",
         "Designed and delivered 8+ workshops covering ML fundamentals, from data preprocessing to model building, using Python and Scikit-Learn.",
-        "Taught 30+ students, simplifying complex ML concepts for beginners.",
-        "Created practical exercises and real datasets to reinforce learning."
+        "Taught 30+ students, simplifying complex ML concepts for beginners, with practical exercises and real datasets."
+      ]
+    },
+    {
+      "when": "Oct 2024 — present",
+      "role": "Academic and Projects Volunteer",
+      "org": "Pixels Helwan Student Branch",
+      "points": [
+        "Supported academic research efforts across multiple engineering topics.",
+        "Helped coordinate and manage project-related activities for over 50 team members."
       ]
     }
   ],
@@ -339,5 +346,43 @@
       "date": "2025"
     }
   ],
-  "certifications_url": "https://drive.google.com/drive/folders/16ZKArtAyzAgJijBTuYoszIzDBsSzuIuG"
+  "certifications_url": "https://drive.google.com/drive/folders/16ZKArtAyzAgJijBTuYoszIzDBsSzuIuG",
+  "training": [
+    {
+      "when": "Aug – Sep 2026",
+      "title": "Generative AI & AI Agents Training",
+      "org": "D-HUB × Orange Digital Center",
+      "note": "Ten-day, 30-hour programme on agent architecture, LangChain, prompt engineering, memory and deployment, applied in an AI-powered educational assistant."
+    },
+    {
+      "when": "Jul – Aug 2026",
+      "title": "Machine Learning & Deep Learning Training",
+      "org": "ITI, Smart Village",
+      "note": "Full pipeline from Python for data science to supervised and unsupervised learning, CNNs and transfer learning."
+    },
+    {
+      "when": "Apr – May 2026",
+      "title": "AI Competitor, DeepX Hackathon",
+      "org": "Microsoft Student Club, Nile University",
+      "note": "Built an Arabic aspect-based sentiment system: fine-tuned MARBERTv2, micro F1 ≈ 0.85, handling dialectal variation and tokenization."
+    },
+    {
+      "when": "Apr – May 2026",
+      "title": "Machine Learning",
+      "org": "National Telecommunication Institute (NTI)",
+      "note": "Foundational training in regression, classification, model evaluation and data preprocessing."
+    },
+    {
+      "when": "Sep – Oct 2025",
+      "title": ".NET Developer",
+      "org": "Information Technology Institute (ITI)",
+      "note": "C#, .NET, OOP, database management, web development and software engineering practice."
+    },
+    {
+      "when": "Aug – Sep 2025",
+      "title": "Cloud Architecture Trainee",
+      "org": "Information Technology Institute (ITI)",
+      "note": "Summer internship programme in cloud architecture at the ITI Suez Canal branch."
+    }
+  ]
 }
