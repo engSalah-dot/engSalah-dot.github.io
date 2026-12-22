@@ -159,6 +159,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .hero .links{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .hero .links a{border-bottom:1px solid var(--line);padding-bottom:3px}
 .hero .links a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.hero .links a.cv{border:1px solid var(--accent);color:var(--accent);padding:8px 13px;border-radius:2px;margin-left:2px}
+.hero .links a.cv:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 .portrait{margin:0}
 .portrait img{display:block;width:100%;height:auto;border-radius:2px;border:1px solid var(--line);
   filter:saturate(.96);background:var(--panel)}
@@ -348,6 +350,7 @@ PAGE = f"""<!DOCTYPE html>
           <a href="mailto:{e(M["email"])}">Email</a>
           <a href="{e(M["github"])}" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a>
           <a href="{e(M["linkedin"])}" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span></a>
+          <a class="cv" href="assets/Salah-Ebied-CV.pdf" type="application/pdf" download="Salah-Ebied-CV.pdf">Download CV</a>
         </div>
       </div>
       <figure class="portrait">
