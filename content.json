@@ -13,7 +13,8 @@
     "kicker": "Cairo, Egypt",
     "name": "Salah Ebied",
     "sentence": "I am an electronics and communications engineering student in Cairo. I build retrieval and machine learning systems in Python, and I verify hardware in SystemVerilog.",
-    "availability": "Open to internships and graduate roles in machine learning, NLP and digital verification."
+    "availability": "Open to internships and graduate roles in machine learning, NLP and digital verification.",
+    "role": "AI/ML engineering and digital verification"
   },
   "work_intro": "Four systems, each with the thing that proves it works: a jury result, a measured score, a passing regression, or a working application.",
   "cases": [

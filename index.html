@@ -190,6 +190,37 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 @media print{.bar,#theme,.case-links,.contact-links,.links{display:none}body{background:#fff;color:#000}}
+
+/* ---------- hero: portrait bleeding to the edge ---------- */
+.hero-bleed{padding:0;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,40vw,560px);align-items:stretch;min-height:clamp(540px,72vh,720px)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:88px 56px 88px max(32px,calc((100vw - 1180px)/2 + 32px))}
+.hero-bleed h1{font-size:clamp(42px,6.4vw,76px);letter-spacing:-.045em;margin-top:16px;line-height:1.02}
+.hero-bleed .role{font-size:clamp(19px,2.2vw,26px);color:var(--accent);letter-spacing:-.015em;margin-top:12px;line-height:1.2}
+.hero-bleed .sentence{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--fg);max-width:52ch;margin-top:26px}
+.hero-bleed .avail{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:48ch}
+.hero-bleed .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-bleed .actions a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:13px 22px;border-radius:2px;border:1px solid var(--line)}
+.hero-bleed .actions a.primary{background:var(--accent);border-color:var(--accent);color:var(--btn-fg)}
+.hero-bleed .actions a.primary:hover{opacity:.9}
+.hero-bleed .actions a.ghost{color:var(--fg)}
+.hero-bleed .actions a.ghost:hover{color:var(--accent);border-color:var(--accent);border-bottom-color:var(--accent)}
+.hero-bleed .mini{display:flex;gap:20px;margin-top:24px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero-bleed .mini a{border-bottom:1px solid var(--line);padding-bottom:3px}
+.hero-bleed .mini a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero-portrait{margin:0;height:100%;border-left:1px solid var(--line)}
+.hero-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:saturate(.96)}
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:56px 20px 40px}
+  .hero-bleed h1{font-size:clamp(38px,11vw,54px)}
+  .hero-bleed .sentence{font-size:17px}
+  .hero-portrait{height:auto}
+  .hero-portrait img{height:auto;aspect-ratio:4/5;max-height:520px;object-position:50% 22%}
+}
+
+:root{--btn-fg:#0A0B0D}
+html[data-theme="light"]{--btn-fg:#FFFFFF}
 </style>
 </head>
 <body>
@@ -209,25 +240,30 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="grid hero-grid">
-      <div>
+
+  <section class="hero hero-bleed" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
         <p class="kicker mono">Cairo, Egypt</p>
         <h1>Salah Ebied</h1>
+        <p class="role">AI/ML engineering and digital verification</p>
         <p class="sentence">I am an electronics and communications engineering student in Cairo. I build retrieval and machine learning systems in Python, and I verify hardware in SystemVerilog.</p>
         <p class="avail">Open to internships and graduate roles in machine learning, NLP and digital verification.</p>
-        <div class="links mono">
-          <a href="mailto:salahebied82@gmail.com">Email</a>
+        <div class="actions mono">
+          <a class="primary" href="mailto:salahebied82@gmail.com">Email me</a>
+          <a class="ghost" href="assets/Salah-Ebied-CV.pdf" type="application/pdf" download="Salah-Ebied-CV.pdf">Download CV</a>
+        </div>
+        <div class="mini mono">
           <a href="https://github.com/engSalah-dot" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a>
           <a href="https://www.linkedin.com/in/salah-ebied-3138241b1" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span></a>
-          <a class="cv" href="assets/Salah-Ebied-CV.pdf" type="application/pdf" download="Salah-Ebied-CV.pdf">Download CV</a>
         </div>
       </div>
-      <figure class="portrait">
+      <figure class="hero-portrait">
         <img src="assets/salah.jpg" width="900" height="1125" alt="Portrait of Salah Ebied" fetchpriority="high">
       </figure>
     </div>
   </section>
+
 
   <section class="sec" id="work">
    <div class="grid sec-grid">

@@ -6,6 +6,10 @@ ROOT = pathlib.Path(__file__).parent
 C = json.loads((ROOT / "content.json").read_text())
 M = C["meta"]
 
+import os
+VARIANT = os.environ.get("VARIANT", "a")   # live | a | b
+OUT = os.environ.get("OUT", "index.html")
+
 def e(s):
     return html.escape(s, quote=True)
 
@@ -313,6 +317,103 @@ JS = """
 HEAD_JS = """(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.dataset.theme=t;}}catch(e){}
 document.documentElement.classList.add('js');})();"""
 
+NEW_HERO = f'''
+  <section class="hero hero-bleed" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="kicker mono">{e(C["hero"]["kicker"])}</p>
+        <h1>{e(C["hero"]["name"])}</h1>
+        <p class="role">{e(C["hero"]["role"])}</p>
+        <p class="sentence">{e(C["hero"]["sentence"])}</p>
+        <p class="avail">{e(C["hero"]["availability"])}</p>
+        <div class="actions mono">
+          <a class="primary" href="mailto:{e(M["email"])}">Email me</a>
+          <a class="ghost" href="assets/Salah-Ebied-CV.pdf" type="application/pdf" download="Salah-Ebied-CV.pdf">Download CV</a>
+        </div>
+        <div class="mini mono">
+          <a href="{e(M["github"])}" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> \u2197</span></a>
+          <a href="{e(M["linkedin"])}" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> \u2197</span></a>
+        </div>
+      </div>
+      <figure class="hero-portrait">
+        <img src="assets/salah.jpg" width="900" height="1125" alt="Portrait of {e(M["name"])}" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+'''
+
+OLD_HERO = f'''
+  <section class="hero" id="top">
+    <div class="grid hero-grid">
+      <div>
+        <p class="kicker mono">{e(C["hero"]["kicker"])}</p>
+        <h1>{e(C["hero"]["name"])}</h1>
+        <p class="sentence">{e(C["hero"]["sentence"])}</p>
+        <p class="avail">{e(C["hero"]["availability"])}</p>
+        <div class="links mono">
+          <a href="mailto:{e(M["email"])}">Email</a>
+          <a href="{e(M["github"])}" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> \u2197</span></a>
+          <a href="{e(M["linkedin"])}" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> \u2197</span></a>
+          <a class="cv" href="assets/Salah-Ebied-CV.pdf" type="application/pdf" download="Salah-Ebied-CV.pdf">Download CV</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/salah.jpg" width="900" height="1125" alt="Portrait of {e(M["name"])}" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+'''
+
+HERO = NEW_HERO if VARIANT in ("a", "b") else OLD_HERO
+
+HERO_CSS = """
+/* ---------- hero: portrait bleeding to the edge ---------- */
+.hero-bleed{padding:0;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,40vw,560px);align-items:stretch;min-height:clamp(540px,72vh,720px)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:88px 56px 88px max(32px,calc((100vw - 1180px)/2 + 32px))}
+.hero-bleed h1{font-size:clamp(42px,6.4vw,76px);letter-spacing:-.045em;margin-top:16px;line-height:1.02}
+.hero-bleed .role{font-size:clamp(19px,2.2vw,26px);color:var(--accent);letter-spacing:-.015em;margin-top:12px;line-height:1.2}
+.hero-bleed .sentence{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--fg);max-width:52ch;margin-top:26px}
+.hero-bleed .avail{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:48ch}
+.hero-bleed .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-bleed .actions a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:13px 22px;border-radius:2px;border:1px solid var(--line)}
+.hero-bleed .actions a.primary{background:var(--accent);border-color:var(--accent);color:var(--btn-fg)}
+.hero-bleed .actions a.primary:hover{opacity:.9}
+.hero-bleed .actions a.ghost{color:var(--fg)}
+.hero-bleed .actions a.ghost:hover{color:var(--accent);border-color:var(--accent);border-bottom-color:var(--accent)}
+.hero-bleed .mini{display:flex;gap:20px;margin-top:24px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero-bleed .mini a{border-bottom:1px solid var(--line);padding-bottom:3px}
+.hero-bleed .mini a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero-portrait{margin:0;height:100%;border-left:1px solid var(--line)}
+.hero-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:saturate(.96)}
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:56px 20px 40px}
+  .hero-bleed h1{font-size:clamp(38px,11vw,54px)}
+  .hero-bleed .sentence{font-size:17px}
+  .hero-portrait{height:auto}
+  .hero-portrait img{height:auto;aspect-ratio:4/5;max-height:520px;object-position:50% 22%}
+}
+"""
+
+PAL_A = """
+:root{--btn-fg:#0A0B0D}
+html[data-theme="light"]{--btn-fg:#FFFFFF}
+"""
+
+PAL_B = """
+:root{--bg:#0A1524;--fg:#EDF1F7;--muted:#93A4BA;--line:#1D2C42;--panel:#101E31;
+  --accent:#3E9BFF;--accent-soft:rgba(62,155,255,.14);--btn-fg:#06121F}
+html[data-theme="light"]{--bg:#F6F7F9;--fg:#0F1A23;--muted:#5A6B80;--line:#D7DDE6;--panel:#EDF1F6;
+  --accent:#1B63B8;--accent-soft:rgba(27,99,184,.10);--btn-fg:#FFFFFF}
+"""
+
+VAR_CSS = ""
+if VARIANT == "a":
+    VAR_CSS = HERO_CSS + PAL_A
+elif VARIANT == "b":
+    VAR_CSS = HERO_CSS + PAL_B
+
 PAGE = f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -338,7 +439,7 @@ PAGE = f"""<!DOCTYPE html>
 <link rel="preload" href="assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin>
 <script>{HEAD_JS}</script>
-<style>{CSS}</style>
+<style>{CSS}{VAR_CSS}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -357,25 +458,7 @@ PAGE = f"""<!DOCTYPE html>
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="grid hero-grid">
-      <div>
-        <p class="kicker mono">{e(C["hero"]["kicker"])}</p>
-        <h1>{e(C["hero"]["name"])}</h1>
-        <p class="sentence">{e(C["hero"]["sentence"])}</p>
-        <p class="avail">{e(C["hero"]["availability"])}</p>
-        <div class="links mono">
-          <a href="mailto:{e(M["email"])}">Email</a>
-          <a href="{e(M["github"])}" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a>
-          <a href="{e(M["linkedin"])}" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span></a>
-          <a class="cv" href="assets/Salah-Ebied-CV.pdf" type="application/pdf" download="Salah-Ebied-CV.pdf">Download CV</a>
-        </div>
-      </div>
-      <figure class="portrait">
-        <img src="assets/salah.jpg" width="900" height="1125" alt="Portrait of {e(M["name"])}" fetchpriority="high">
-      </figure>
-    </div>
-  </section>
+{HERO}
 
   <section class="sec" id="work">
    <div class="grid sec-grid">
@@ -445,5 +528,5 @@ PAGE = f"""<!DOCTYPE html>
 </html>
 """
 
-(ROOT / "index.html").write_text(PAGE)
-print("wrote index.html", len(PAGE), "bytes")
+(ROOT / OUT).write_text(PAGE)
+print("wrote", OUT, len(PAGE), "bytes")
