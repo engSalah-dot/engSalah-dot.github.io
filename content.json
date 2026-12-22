@@ -268,11 +268,23 @@
       ]
     },
     {
-      "when": "TODO — dates",
-      "role": "Machine Learning Instructor",
-      "org": "Pixels Student Activity",
+      "when": "Oct 2024 — present",
+      "role": "Academic and Projects Volunteer",
+      "org": "Pixels Helwan Student Branch",
       "points": [
-        "Taught machine learning fundamentals to students in the activity."
+        "Supported academic research efforts across multiple engineering topics.",
+        "Helped coordinate and manage project-related activities for over 50 team members."
+      ]
+    },
+    {
+      "when": "Oct 2024 — Sep 2025",
+      "role": "Machine Learning Instructor",
+      "org": "Pixels Helwan Student Branch",
+      "points": [
+        "Volunteered as an ML instructor, delivering hands-on machine learning workshops to fellow students.",
+        "Designed and delivered 8+ workshops covering ML fundamentals, from data preprocessing to model building, using Python and Scikit-Learn.",
+        "Taught 30+ students, simplifying complex ML concepts for beginners.",
+        "Created practical exercises and real datasets to reinforce learning."
       ]
     }
   ],
