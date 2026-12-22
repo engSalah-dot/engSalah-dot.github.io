@@ -12,7 +12,7 @@
   "hero": {
     "kicker": "Cairo, Egypt",
     "name": "Salah Ebied",
-    "sentence": "I build retrieval and machine learning systems in Python, and I verify hardware in SystemVerilog.",
+    "sentence": "I am an electronics and communications engineering student in Cairo. I build retrieval and machine learning systems in Python, and I verify hardware in SystemVerilog.",
     "availability": "Open to internships and graduate roles in machine learning, NLP and digital verification."
   },
   "work_intro": "Four systems, each with the thing that proves it works: a jury result, a measured score, a passing regression, or a working application.",
@@ -265,6 +265,14 @@
       "org": "National Telecommunication Institute (NTI), Cairo",
       "points": [
         "Built and compared classification, regression and clustering models in scikit-learn and PyTorch."
+      ]
+    },
+    {
+      "when": "TODO — dates",
+      "role": "Machine Learning Instructor",
+      "org": "Pixels Student Activity",
+      "points": [
+        "Taught machine learning fundamentals to students in the activity."
       ]
     }
   ],
