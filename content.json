@@ -108,8 +108,8 @@
       },
       "decision": "Keep the entire pipeline local: two processes on the machine, loopback only.",
       "tradeoff": "It only works on the machine it runs on. Nothing is remote, and no camera frame leaves the device.",
-      "evaluation": "Run end to end in the browser on Windows: camera start and stop, first-frame readiness, prediction, pointer control, and the emergency stop.",
-      "result": "A working two-process application.",
+      "evaluation": "Offline evaluation on held-out rows with no group overlap between splits, then run end to end in the browser on Windows: camera start and stop, first-frame readiness, prediction, pointer control and the emergency stop. The figure is classification accuracy, not live hand-detection.",
+      "result": "99.19% test macro-F1 for the offline classifier, over 9,000 landmark-feature rows.",
       "role": "Solo.",
       "links": [
         {
